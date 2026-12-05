@@ -459,3 +459,121 @@ img {
     border-radius: 15px;
     display: block;
 }
+
+
+/* =========================
+   PANEL İLE EKLENEN BÖLÜMLER
+   (mevcut kurallar değiştirilmedi)
+========================= */
+
+/* Hero - görselsiz */
+.hero.hero-noimage {
+    grid-template-columns: 1fr;
+}
+
+/* Hakkımızda - görsel sağda */
+.about-reverse .about-image {
+    order: 2;
+}
+
+/* Kart bağlantısı */
+.card-more {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card-more:hover {
+    text-decoration: underline;
+}
+
+/* Ekip üyeleri */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.team-member {
+    background: var(--surface);
+    border: 1px solid #24364c;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.team-member img,
+.team-initial {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: var(--surface-light);
+}
+
+.team-initial {
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    font-size: 60px;
+    font-weight: bold;
+}
+
+.team-info {
+    padding: 18px;
+}
+
+.team-info h3 {
+    font-size: 18px;
+}
+
+.team-info span {
+    color: var(--blue);
+    font-size: 13px;
+}
+
+/* Yazı bloğu */
+.text-block {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.text-block p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.text-block.center {
+    text-align: center;
+}
+
+/* Büyük görsel */
+.image-block {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.image-block img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.image-caption {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* İletişim butonları */
+.contact-buttons {
+    justify-content: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 850px) {
+    .about-reverse .about-image {
+        order: 0;
+    }
+}
