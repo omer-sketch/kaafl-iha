@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAAFL İHA | Yönetim Paneli</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <!-- LOGIN -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h1>KAAFL İHA</h1>
+            <p>Yönetim Paneli</p>
+            <form id="loginForm">
+                <label for="password">Şifre</label>
+                <input type="password" id="password" placeholder="Şifrenizi girin" autocomplete="current-password" required>
+                <button type="submit">Giriş Yap</button>
+            </form>
+            <p class="hint">Varsayılan şifre: <code>admin123</code></p>
+        </div>
+    </div>
+
+    <!-- ADMIN APP -->
+    <div id="adminApp" class="admin-app" hidden>
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <strong>KAAFL İHA</strong>
+                <span>Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-btn active" data-tab="genel">Genel Ayarlar</button>
+                <button type="button" class="nav-btn" data-tab="navigasyon">Navigasyon</button>
+                <button type="button" class="nav-btn" data-tab="hero">Ana Sayfa (Hero)</button>
+                <button type="button" class="nav-btn" data-tab="hakkimizda">Hakkımızda</button>
+                <button type="button" class="nav-btn" data-tab="projeler">Projeler</button>
+                <button type="button" class="nav-btn" data-tab="ekip">Ekibimiz</button>
+                <button type="button" class="nav-btn" data-tab="iletisim">İletişim</button>
+                <button type="button" class="nav-btn" data-tab="footer">Footer</button>
+                <button type="button" class="nav-btn" data-tab="gorseller">Görseller</button>
+                <button type="button" class="nav-btn" data-tab="tema">Tema &amp; Font</button>
+            </nav>
+            <div class="sidebar-actions">
+                <button type="button" id="btnPreview" class="btn secondary">Önizleme</button>
+                <button type="button" id="btnExport" class="btn primary">ZIP İndir</button>
+                <button type="button" id="btnLogout" class="btn ghost">Çıkış</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="content-header">
+                <h2 id="tabTitle">Genel Ayarlar</h2>
+                <p id="tabDesc">Site başlığı, açıklama ve temel bilgiler</p>
+            </header>
+
+            <!-- GENEL -->
+            <section class="tab-panel active" id="tab-genel">
+                <div class="form-grid">
+                    <label>Sayfa Başlığı (title)
+                        <input type="text" id="siteTitle" data-field="site.title">
+                    </label>
+                    <label>Meta Açıklama
+                        <textarea id="siteDescription" rows="3" data-field="site.description"></textarea>
+                    </label>
+                    <label>Marka Adı (sol üst)
+                        <input type="text" id="brandName" data-field="site.brandName">
+                    </label>
+                    <label>Marka Vurgusu (İHA gibi)
+                        <input type="text" id="brandStrong" data-field="site.brandStrong">
+                    </label>
+                </div>
+            </section>
+
+            <!-- NAVİGASYON -->
+            <section class="tab-panel" id="tab-navigasyon">
+                <p class="panel-hint">Menü öğelerini düzenleyin. Linkler #id şeklinde olmalıdır (ör. #anasayfa).</p>
+                <div id="navList" class="item-list"></div>
+                <button type="button" id="btnAddNav" class="btn secondary">+ Menü Öğesi Ekle</button>
+            </section>
+
+            <!-- HERO -->
+            <section class="tab-panel" id="tab-hero">
+                <div class="form-grid">
+                    <label>Üst Etiket (eyebrow)
+                        <input type="text" data-field="hero.eyebrow">
+                    </label>
+                    <label>Başlık Satır 1
+                        <input type="text" data-field="hero.titleLine1">
+                    </label>
+                    <label>Başlık Satır 2 (vurgulu)
+                        <input type="text" data-field="hero.titleLine2">
+                    </label>
+                    <label>Başlık Satır 3
+                        <input type="text" data-field="hero.titleLine3">
+                    </label>
+                    <label class="full">Açıklama
+                        <textarea rows="3" data-field="hero.description"></textarea>
+                    </label>
+                    <label>Birincil Buton Metni
+                        <input type="text" data-field="hero.btnPrimaryText">
+                    </label>
+                    <label>Birincil Buton Link
+                        <input type="text" data-field="hero.btnPrimaryLink">
+                    </label>
+                    <label>İkincil Buton Metni
+                        <input type="text" data-field="hero.btnSecondaryText">
+                    </label>
+                    <label>İkincil Buton Link
+                        <input type="text" data-field="hero.btnSecondaryLink">
+                    </label>
+                    <label>Hero Görsel Alt Metni
+                        <input type="text" data-field="hero.imageAlt">
+                    </label>
+                </div>
+            </section>
+
+            <!-- HAKKIMIZDA -->
+            <section class="tab-panel" id="tab-hakkimizda">
+                <div class="form-grid">
+                    <label>Üst Etiket
+                        <input type="text" data-field="about.eyebrow">
+                    </label>
+                    <label>Başlık
+                        <input type="text" data-field="about.title">
+                    </label>
+                    <label class="full">Kısa Açıklama
+                        <textarea rows="2" data-field="about.subtitle"></textarea>
+                    </label>
+                    <label>Alt Başlık
+                        <input type="text" data-field="about.heading">
+                    </label>
+                    <label class="full">Paragraf 1
+                        <textarea rows="3" data-field="about.p1"></textarea>
+                    </label>
+                    <label class="full">Paragraf 2
+                        <textarea rows="3" data-field="about.p2"></textarea>
+                    </label>
+                    <label>Görsel Alt Metni
+                        <input type="text" data-field="about.imageAlt">
+                    </label>
+                </div>
+            </section>
+
+            <!-- PROJELER -->
+            <section class="tab-panel" id="tab-projeler">
+                <div class="form-grid">
+                    <label>Üst Etiket
+                        <input type="text" data-field="projects.eyebrow">
+                    </label>
+                    <label>Başlık
+                        <input type="text" data-field="projects.title">
+                    </label>
+                    <label class="full">Açıklama
+                        <textarea rows="2" data-field="projects.subtitle"></textarea>
+                    </label>
+                </div>
+                <h3 class="subheading">Proje Kartları</h3>
+                <div id="projectList" class="item-list"></div>
+                <button type="button" id="btnAddProject" class="btn secondary">+ Proje Ekle</button>
+            </section>
+
+            <!-- EKİP -->
+            <section class="tab-panel" id="tab-ekip">
+                <div class="form-grid">
+                    <label>Üst Etiket
+                        <input type="text" data-field="team.eyebrow">
+                    </label>
+                    <label>Başlık
+                        <input type="text" data-field="team.title">
+                    </label>
+                    <label class="full">Kısa Açıklama
+                        <textarea rows="2" data-field="team.subtitle"></textarea>
+                    </label>
+                    <label class="full">Placeholder Metni
+                        <textarea rows="2" data-field="team.placeholder"></textarea>
+                    </label>
+                </div>
+            </section>
+
+            <!-- İLETİŞİM -->
+            <section class="tab-panel" id="tab-iletisim">
+                <div class="form-grid">
+                    <label>Üst Etiket
+                        <input type="text" data-field="contact.eyebrow">
+                    </label>
+                    <label>Başlık
+                        <input type="text" data-field="contact.title">
+                    </label>
+                    <label class="full">Açıklama
+                        <textarea rows="3" data-field="contact.description"></textarea>
+                    </label>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <section class="tab-panel" id="tab-footer">
+                <div class="form-grid">
+                    <label>Footer Marka
+                        <input type="text" data-field="footer.brand">
+                    </label>
+                    <label>Footer Vurgu
+                        <input type="text" data-field="footer.brandStrong">
+                    </label>
+                    <label class="full">Kısa Slogan
+                        <input type="text" data-field="footer.tagline">
+                    </label>
+                    <label>Telif Metni (yıl otomatik eklenir)
+                        <input type="text" data-field="footer.copyright">
+                    </label>
+                </div>
+            </section>
+
+            <!-- GÖRSELLER -->
+            <section class="tab-panel" id="tab-gorseller">
+                <p class="panel-hint">Görselleri değiştirmek için yeni dosya seçin. Değişiklikler ZIP indirme sırasında pakete dahil edilir. Mevcut dosya adları korunur.</p>
+                <div class="image-grid" id="imageGrid">
+                    <div class="image-card" data-key="logo">
+                        <h4>Logo (logo.png)</h4>
+                        <div class="preview-box" id="preview-logo"><span>Yok / Hata</span></div>
+                        <input type="file" accept="image/*" data-image="logo">
+                    </div>
+                    <div class="image-card" data-key="hero">
+                        <h4>Hero (hero.jpg)</h4>
+                        <div class="preview-box" id="preview-hero"><span>Yok / Hata</span></div>
+                        <input type="file" accept="image/*" data-image="hero">
+                    </div>
+                    <div class="image-card" data-key="team">
+                        <h4>Hakkımızda (team.jpg)</h4>
+                        <div class="preview-box" id="preview-team"><span>Yok / Hata</span></div>
+                        <input type="file" accept="image/*" data-image="team">
+                    </div>
+                    <div class="image-card" data-key="drone">
+                        <h4>Proje 1 (drone.jpg)</h4>
+                        <div class="preview-box" id="preview-drone"><span>Yok / Hata</span></div>
+                        <input type="file" accept="image/*" data-image="drone">
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEMA -->
+            <section class="tab-panel" id="tab-tema">
+                <div class="form-grid">
+                    <label>Arka Plan
+                        <input type="color" data-field="theme.background">
+                    </label>
+                    <label>Yüzey
+                        <input type="color" data-field="theme.surface">
+                    </label>
+                    <label>Açık Yüzey
+                        <input type="color" data-field="theme.surfaceLight">
+                    </label>
+                    <label>Vurgu Rengi (mavi)
+                        <input type="color" data-field="theme.blue">
+                    </label>
+                    <label>Metin Rengi
+                        <input type="color" data-field="theme.text">
+                    </label>
+                    <label>Soluk Metin
+                        <input type="color" data-field="theme.muted">
+                    </label>
+                    <label class="full">Font Ailesi
+                        <select data-field="theme.fontFamily">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Segoe UI', system-ui, sans-serif">Segoe UI / System</option>
+                            <option value="'Roboto', sans-serif">Roboto</option>
+                            <option value="'Open Sans', sans-serif">Open Sans</option>
+                            <option value="'Poppins', sans-serif">Poppins</option>
+                            <option value="'Inter', sans-serif">Inter</option>
+                            <option value="Georgia, serif">Georgia (serif)</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                        </select>
+                    </label>
+                    <label class="full">Google Fonts URL (isteğe bağlı, font seçtiyseniz)
+                        <input type="text" data-field="theme.googleFontsUrl" placeholder="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+                    </label>
+                </div>
+                <div class="form-grid" style="margin-top:1.5rem">
+                    <label>Admin Şifresi Değiştir
+                        <input type="password" id="newPassword" placeholder="Yeni şifre">
+                    </label>
+                    <div class="full">
+                        <button type="button" id="btnChangePassword" class="btn secondary">Şifreyi Kaydet</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PREVIEW MODAL -->
+    <div id="previewModal" class="modal" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-box">
+            <header>
+                <h3>Canlı Önizleme</h3>
+                <button type="button" data-close class="btn ghost">Kapat</button>
+            </header>
+            <iframe id="previewFrame" title="Önizleme"></iframe>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
